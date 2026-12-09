@@ -16,3 +16,12 @@ Kokoro-82M through kokoro-onnx, served with the Wyoming protocol on port 10210.
 ## Notes
 - Uses about 0.6 GB of memory. One sentence at a time (the Hub has 2 cores).
 - Test numbers (Dec 8 2026, 2-core 2.1 GHz Xeon): a short sentence in ~1.3 s with the fp32 model (int8 was 2x slower).
+
+## GPU voice (v0.3.0, 2026-12-09)
+
+If you have a PC with a graphics card running Chatterbox TTS Server (port 8004), set `gpu_url`
+(e.g. `http://192.168.1.50:8004`). Requests for the `computerav` voice then go to the PC first
+(voice `gpu_voice`, default `Emily.wav`, with `gpu_exaggeration` / `gpu_temperature` / `gpu_cfg`).
+If the PC is off, asleep or slow to answer (1 s knock), the add-on falls back to the Kokoro blend
+and skips the PC for 60 seconds. Leave `gpu_url` empty to use Kokoro only.
+The PC must allow incoming TCP 8004 from the local network (Windows Firewall).
