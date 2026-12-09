@@ -1,0 +1,17 @@
+# ComputerAV Kokoro voice
+
+A natural-sounding voice for Home Assistant, running on the Hub itself (no cloud).
+Kokoro-82M through kokoro-onnx, served with the Wyoming protocol on port 10210.
+
+## Setup
+1. Install and start this add-on (the first build downloads ~330 MB and takes a few minutes).
+2. Settings > Devices & services > Add integration > Wyoming Protocol > host = the Hub's address, port 10210.
+3. Settings > Voice assistants > your assistant > Text-to-speech = ComputerAV Kokoro, pick a voice.
+
+## Options
+- voice: af_heart (default). a = US English, b = UK English; f = female, m = male.
+- speed: 0.5 - 2.0 (1.0 = normal).
+
+## Notes
+- Uses about 0.6 GB of memory. One sentence at a time (the Hub has 2 cores).
+- Test numbers (Dec 8 2026, 2-core 2.1 GHz Xeon): a short sentence in ~1.3 s with the fp32 model (int8 was 2x slower).

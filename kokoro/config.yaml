@@ -1,0 +1,21 @@
+name: ComputerAV Kokoro voice
+version: "0.1.0"
+slug: computerav_kokoro
+description: Natural-sounding local voice for Home Assistant (Kokoro-82M, Wyoming, runs on the Hub's processor)
+url: https://github.com/inphonet/computerav-hub-addons
+arch:
+  - amd64
+init: false
+startup: services
+boot: auto
+watchdog: tcp://[HOST]:10210
+ports:
+  10210/tcp: 10210
+ports_description:
+  10210/tcp: Wyoming text-to-speech
+options:
+  voice: af_heart
+  speed: 1.0
+schema:
+  voice: list(af_heart|af_bella|af_nicole|af_sarah|af_sky|af_alloy|af_aoede|af_jessica|af_kore|af_nova|af_river|am_michael|am_adam|am_echo|am_eric|am_fenrir|am_liam|am_onyx|am_puck|bf_emma|bf_alice|bf_isabella|bf_lily|bm_george|bm_daniel|bm_fable|bm_lewis)
+  speed: float(0.5,2.0)
