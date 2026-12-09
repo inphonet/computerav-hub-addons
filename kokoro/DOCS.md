@@ -9,7 +9,8 @@ Kokoro-82M through kokoro-onnx, served with the Wyoming protocol on port 10210.
 3. Settings > Voice assistants > your assistant > Text-to-speech = ComputerAV Kokoro, pick a voice.
 
 ## Options
-- voice: af_heart (default). a = US English, b = UK English; f = female, m = male.
+- voice: computerav (default) = our own mix set by 'blend'. Or any single voice: a = US English, b = UK English; f = female, m = male.
+- blend: the mix for 'computerav', e.g. am_michael:0.6,am_fenrir:0.4 (Gregg's pick, Dec 8 2026).
 - speed: 0.5 - 2.0 (1.0 = normal).
 
 ## Notes
